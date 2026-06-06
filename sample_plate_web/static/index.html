@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>樣品盤檢測系統</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="toolbar">
+        <div>
+          <h1>樣品盤檢測系統</h1>
+          <p id="modelStatus">模型狀態讀取中</p>
+        </div>
+        <button id="recentButton" type="button">最近紀錄</button>
+      </section>
+
+      <section class="upload-panel">
+        <input id="imageInput" type="file" accept="image/*" capture="environment">
+        <div class="actions">
+          <button id="countButton" type="button">計數</button>
+          <button id="detectButton" type="button">計數 + 瑕疵 測試</button>
+        </div>
+      </section>
+
+      <section id="status" class="status" aria-live="polite"></section>
+
+      <section id="result" class="result hidden">
+        <div class="metrics">
+          <div><span>正式數量</span><strong id="confirmedCount">0</strong></div>
+          <div><span>待確認</span><strong id="reviewCount">0</strong></div>
+          <div><span>好品</span><strong id="goodCount">0</strong></div>
+          <div><span>瑕疵</span><strong id="badCount">0</strong></div>
+          <div><span>疑似</span><strong id="suspectCount">0</strong></div>
+          <div><span>耗時</span><strong id="timeCost">0 ms</strong></div>
+        </div>
+        <div id="warnings" class="warnings"></div>
+        <img id="markedImage" alt="標記後圖片">
+        <form id="feedbackForm" class="feedback">
+          <input id="correctCount" type="number" min="0" placeholder="正確數量">
+          <select id="problemType">
+            <option value="count_error">計數錯誤</option>
+            <option value="defect_error">瑕疵判斷錯誤</option>
+            <option value="image_quality">圖片品質問題</option>
+            <option value="other">其他</option>
+          </select>
+          <input id="feedbackNote" type="text" placeholder="備註">
+          <button type="submit">回報問題</button>
+        </form>
+      </section>
+
+      <section id="recentRecords" class="recent hidden"></section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

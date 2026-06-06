@@ -1,0 +1,6 @@
+image_path,scene_type,expected_total,expected_good,expected_bad,expected_suspect,confirmed,notes
+C:\Users\chuji\Desktop\樣品盤\ai\dataNew1\LINE_ALBUM_樣品盤_260504_1.jpg,,,,,,,
+C:\Users\chuji\Desktop\樣品盤\ai\dataNew1\LINE_ALBUM_樣品盤_260504_10.jpg,,,,,,,
+C:\Users\chuji\Desktop\樣品盤\ai\dataNew1\LINE_ALBUM_樣品盤_260504_100.jpg,,,,,,,
+C:\Users\chuji\Desktop\樣品盤\ai\dataNew1\LINE_ALBUM_樣品盤_260504_101.jpg,,28,,,,no,manual check: prediction 30 over by 2
+C:\Users\chuji\Desktop\樣品盤\ai\dataNew1\LINE_ALBUM_樣品盤_260504_102.jpg,,,,,,,

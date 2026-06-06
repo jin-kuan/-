@@ -1,0 +1,17 @@
+{
+  "host": "0.0.0.0",
+  "port": 5000,
+  "max_upload_mb": 16,
+  "records_retention_days": 30,
+  "model_version": "1.0",
+  "models": {
+    "disc_detector": "trained_models/yolo_disc.pt",
+    "defect_classifier": "trained_models/defect_svm.xml"
+  },
+  "count": {
+    "confirmed_confidence": 0.5,
+    "review_confidence": 0.15,
+    "nms_distance_ratio": 0.55,
+    "max_image_side": 1600
+  }
+}
