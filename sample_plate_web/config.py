@@ -22,12 +22,22 @@ APP_ROOT = _app_root()
 CONFIG_PATH = APP_ROOT / "config.json" if (APP_ROOT / "config.json").exists() else ROOT_DIR / "config.json"
 
 
+def read_version(default: str = "dev-hough-fallback") -> str:
+    for base in (APP_ROOT, ROOT_DIR):
+        version_path = base / "VERSION"
+        if version_path.exists():
+            version = version_path.read_text(encoding="utf-8-sig").strip()
+            if version:
+                return version
+    return default
+
+
 DEFAULT_CONFIG = {
     "host": "0.0.0.0",
     "port": 5000,
     "max_upload_mb": 16,
     "records_retention_days": 30,
-    "model_version": "dev-hough-fallback",
+    "model_version": read_version(),
     "models": {
         "disc_detector": "trained_models/disc_detector.onnx",
         "defect_classifier": "trained_models/defect_classifier.onnx",
@@ -56,6 +66,7 @@ def load_config() -> dict:
             config[key] = nested
         else:
             config[key] = value
+    config["model_version"] = read_version(str(config.get("model_version", DEFAULT_CONFIG["model_version"])))
     return config
 
 

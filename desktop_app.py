@@ -17,7 +17,7 @@ def main() -> None:
     local_url = f"http://127.0.0.1:{port}/"
     lan_url = f"http://{get_lan_ip()}:{port}/"
 
-    print("樣品盤檢測系統 1.0")
+    print(f"樣品盤檢測系統 {config['model_version']}")
     print(f"本機網址：{local_url}")
     print(f"手機網址：{lan_url}")
     print(f"資料紀錄：{APP_ROOT / 'records'}")

@@ -3,10 +3,13 @@ from pathlib import Path
 from PyInstaller.utils.hooks import collect_all
 
 project_root = Path(SPECPATH).parent
+version = (project_root / 'VERSION').read_text(encoding='utf-8-sig').strip()
+app_name = f'樣品盤檢測系統_{version}'
 
 datas = [
     (str(project_root / 'sample_plate_web' / 'static'), 'sample_plate_web\\static'),
     (str(project_root / 'config.json'), '.'),
+    (str(project_root / 'VERSION'), '.'),
     (str(project_root / 'trained_models' / 'yolo_disc.pt'), 'trained_models'),
     (str(project_root / 'trained_models' / 'defect_svm.xml'), 'trained_models'),
 ]
@@ -42,7 +45,7 @@ exe = EXE(
     a.scripts,
     [],
     exclude_binaries=True,
-    name='樣品盤檢測系統_1.0',
+    name=app_name,
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
@@ -61,5 +64,5 @@ coll = COLLECT(
     strip=False,
     upx=True,
     upx_exclude=[],
-    name='樣品盤檢測系統_1.0',
+    name=app_name,
 )
