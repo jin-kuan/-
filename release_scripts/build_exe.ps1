@@ -7,6 +7,10 @@ if ($version -notmatch '^\d+\.\d+$') {
     throw "VERSION 格式必須是 主版號.次版號，例如 1.1、1.2、2.0。"
 }
 $appName = "樣品盤檢測系統_$version"
+$env:YOLO_CONFIG_DIR = Join-Path $root.Path ".ultralytics"
+$env:MPLCONFIGDIR = Join-Path $root.Path ".matplotlib"
+New-Item -ItemType Directory -Path $env:YOLO_CONFIG_DIR -Force | Out-Null
+New-Item -ItemType Directory -Path $env:MPLCONFIGDIR -Force | Out-Null
 
 if (-not (Test-Path ".\.venv\Scripts\python.exe")) {
     py -3 -m venv .venv

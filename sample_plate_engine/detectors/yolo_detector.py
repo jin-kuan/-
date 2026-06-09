@@ -40,9 +40,9 @@ class YoloDetector:
 
     def _get_model(self):
         if self._model is None:
-            config_dir = Path(tempfile.gettempdir()) / "sample_plate_ultralytics"
+            config_dir = Path(os.environ.get("YOLO_CONFIG_DIR") or Path(tempfile.gettempdir()) / "sample_plate_ultralytics")
             config_dir.mkdir(parents=True, exist_ok=True)
-            os.environ["YOLO_CONFIG_DIR"] = str(config_dir)
+            os.environ.setdefault("YOLO_CONFIG_DIR", str(config_dir))
             try:
                 from ultralytics import YOLO
             except ImportError as exc:

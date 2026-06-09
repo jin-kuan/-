@@ -6,7 +6,7 @@ from pathlib import Path
 
 from flask import Flask, jsonify, request, send_from_directory
 
-from sample_plate_web.config import APP_ROOT, ROOT_DIR, load_config
+from sample_plate_web.config import DATA_ROOT, ROOT_DIR, load_config
 from sample_plate_web.network import get_lan_ip
 from sample_plate_engine.managers.feedback_manager import FeedbackManager
 from sample_plate_engine.managers.model_manager import ModelManager
@@ -21,7 +21,7 @@ def create_app() -> Flask:
     app.config["MAX_CONTENT_LENGTH"] = int(config["max_upload_mb"]) * 1024 * 1024
 
     model_manager = ModelManager(config)
-    record_manager = RecordManager(APP_ROOT / "records", int(config["records_retention_days"]))
+    record_manager = RecordManager(DATA_ROOT / "records", int(config["records_retention_days"]))
     feedback_manager = FeedbackManager(record_manager)
     count_pipeline = CountPipeline(config, model_manager)
     defect_pipeline = DefectPipeline(config, model_manager, count_pipeline)
@@ -38,7 +38,7 @@ def create_app() -> Flask:
 
     @app.get("/records/<path:path>")
     def record_file(path: str):
-        return send_from_directory(APP_ROOT / "records", path)
+        return send_from_directory(DATA_ROOT / "records", path)
 
     @app.get("/health")
     def health():

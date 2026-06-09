@@ -6,6 +6,7 @@ records/
 logs/
 desktop_resource_test/
 .ultralytics/
+.matplotlib/
 build/
 dist/
 release/

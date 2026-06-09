@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 import sys
+import tempfile
 
 
 def _bundle_root() -> Path:
@@ -17,8 +19,31 @@ def _app_root() -> Path:
     return _bundle_root()
 
 
+def _can_write_to(path: Path) -> bool:
+    try:
+        path.mkdir(parents=True, exist_ok=True)
+        probe = path / ".write_test"
+        probe.write_text("ok", encoding="utf-8")
+        probe.unlink(missing_ok=True)
+        return True
+    except OSError:
+        return False
+
+
+def _data_root() -> Path:
+    if _can_write_to(_app_root()):
+        return _app_root()
+
+    base = os.environ.get("LOCALAPPDATA")
+    fallback = Path(base) if base else Path(tempfile.gettempdir())
+    data_root = fallback / "SamplePlateInspection"
+    data_root.mkdir(parents=True, exist_ok=True)
+    return data_root
+
+
 ROOT_DIR = _bundle_root()
 APP_ROOT = _app_root()
+DATA_ROOT = _data_root()
 CONFIG_PATH = APP_ROOT / "config.json" if (APP_ROOT / "config.json").exists() else ROOT_DIR / "config.json"
 
 

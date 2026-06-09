@@ -15,7 +15,7 @@ Local: http://127.0.0.1:5000
 LAN:   http://192.168.x.x:5000
 ```
 
-若手機連不上，請確認手機與筆電在同一個 Wi-Fi，並允許 Windows 防火牆開放 Python 或該 port。
+若 5000 已被占用，程式會自動改用下一個可用 port，請以啟動畫面顯示的網址為準。若手機連不上，請確認手機與筆電在同一個 Wi-Fi，並允許 Windows 防火牆開放該程式或該 port。
 
 ## 開發啟動
 
@@ -66,7 +66,7 @@ powershell -ExecutionPolicy Bypass -File .\release_scripts\publish_stage.ps1 -Me
 - `release_scripts/`：開發與交付打包腳本。
 - `packaged_app/`：打包後的 exe 資料夾，不上傳 GitHub。
 - `customer_release/`：給客戶的 zip，不上傳 GitHub。
-- `records/`、`logs/`：本機執行紀錄，不上傳 GitHub。
+- `records/`、`logs/`：本機執行紀錄，不上傳 GitHub；若 exe 資料夾不可寫，會改存到使用者資料夾。
 
 ## API
 
