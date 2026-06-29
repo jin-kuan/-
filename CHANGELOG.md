@@ -4,6 +4,11 @@
 
 - 尚無。
 
+## 1.2
+
+- 修正客戶端 exe 啟動時可能出現 `PackageNotFoundError: werkzeug` 的打包缺 metadata 問題。
+- 重新產生客戶交付 zip，版本號改為 1.2，避免與舊版 1.1 混淆。
+
 ## 1.1
 
 - 版本管理流程建立：使用 `VERSION` 作為唯一版本來源，搭配 `release_scripts/publish_version.ps1` 發布到 GitHub。
