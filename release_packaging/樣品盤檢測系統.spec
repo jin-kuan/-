@@ -1,6 +1,6 @@
 # -*- mode: python ; coding: utf-8 -*-
 from pathlib import Path
-from PyInstaller.utils.hooks import collect_all
+from PyInstaller.utils.hooks import collect_all, copy_metadata
 
 project_root = Path(SPECPATH).parent
 version = (project_root / 'VERSION').read_text(encoding='utf-8-sig').strip()
@@ -15,6 +15,8 @@ datas = [
 ]
 binaries = []
 hiddenimports = []
+for package_name in ('flask', 'werkzeug', 'jinja2', 'click', 'itsdangerous', 'blinker', 'markupsafe'):
+    datas += copy_metadata(package_name)
 tmp_ret = collect_all('ultralytics')
 datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
 tmp_ret = collect_all('torch')
