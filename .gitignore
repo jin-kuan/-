@@ -12,7 +12,8 @@ dist/
 release/
 packaging_work/
 packaged_app/
-customer_release/
+customer_release/*
+!customer_release/*.zip
 quality_evaluation/results/
 quality_evaluation/old_results/
 quality_evaluation/defect_eval/
