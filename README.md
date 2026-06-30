@@ -41,7 +41,7 @@ powershell -ExecutionPolicy Bypass -File release_scripts\make_release_zip.ps1
 
 ## 版本發布
 
-版本號採用 `1.0`、`1.1`、`1.2`、`2.0` 這種格式。每個可交付段落完成後，使用發布腳本更新版本、打包、commit、tag 並推送到 GitHub：
+版本號採用 `1.0`、`1.1`、`1.2`、`2.0` 這種格式。小改動小數點後加一，例如 `1.2 -> 1.3`；大改動整數位加一，小數點後從 0 開始，例如 `1.2 -> 2.0`。每個可交付段落完成後，使用發布腳本更新版本、打包、commit、tag 並推送到 GitHub：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\release_scripts\publish_version.ps1 -Version 1.1 -Message "Release version 1.1"
