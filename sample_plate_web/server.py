@@ -7,7 +7,7 @@ from pathlib import Path
 from flask import Flask, jsonify, request, send_from_directory
 
 from sample_plate_web.config import DATA_ROOT, ROOT_DIR, load_config
-from sample_plate_web.network import get_lan_ip
+from sample_plate_web.network import get_lan_ips
 from sample_plate_engine.managers.feedback_manager import FeedbackManager
 from sample_plate_engine.managers.model_manager import ModelManager
 from sample_plate_engine.managers.record_manager import RecordManager
@@ -119,11 +119,12 @@ def main() -> None:
     config = load_config()
     host = config["host"]
     port = int(config["port"])
-    lan_ip = get_lan_ip()
+    lan_urls = [f"http://{ip}:{port}" for ip in get_lan_ips()]
 
     print("Sample Plate Counter")
     print(f"Local: http://127.0.0.1:{port}")
-    print(f"LAN:   http://{lan_ip}:{port}")
+    for lan_url in lan_urls:
+        print(f"LAN:   {lan_url}")
     print("Press Ctrl+C to stop.")
 
     app = create_app()

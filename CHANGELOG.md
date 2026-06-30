@@ -4,6 +4,11 @@
 
 - 尚無。
 
+## 1.3
+
+- 手機連線網址改為列出所有可用區網 IP，降低多網卡、VPN、無外網 Wi-Fi 顯示錯網址的機率。
+- 啟動畫面加入手機連線排除提示：確認同 Wi-Fi，並允許 Windows 防火牆。
+
 ## 1.2
 
 - 修正客戶端 exe 啟動時可能出現 `PackageNotFoundError: werkzeug` 的打包缺 metadata 問題。

@@ -13,7 +13,7 @@ import traceback
 import webbrowser
 
 from sample_plate_web.config import APP_ROOT, DATA_ROOT, load_config
-from sample_plate_web.network import get_lan_ip
+from sample_plate_web.network import get_lan_ips
 from sample_plate_web.server import create_app
 
 
@@ -24,22 +24,26 @@ def main() -> None:
     host = str(config.get("host", "0.0.0.0"))
     port = _pick_port(host, preferred_port)
     local_url = f"http://127.0.0.1:{port}/"
-    lan_url = f"http://{get_lan_ip()}:{port}/"
+    lan_urls = [f"http://{ip}:{port}/" for ip in get_lan_ips()]
 
     print(f"樣品盤檢測系統 {config['model_version']}")
     if port != preferred_port:
         print(f"注意：{preferred_port} 已被占用，已自動改用 {port}。")
     print(f"本機網址：{local_url}")
-    print(f"手機網址：{lan_url}")
+    print("手機網址：")
+    for url in lan_urls:
+        print(f"  {url}")
     print(f"資料紀錄：{DATA_ROOT / 'records'}")
     print(f"啟動紀錄：{log_path}")
+    print("手機連不上時，請確認手機與電腦在同一個 Wi-Fi，且 Windows 防火牆允許此程式。")
     print("關閉此視窗即可停止程式。")
 
     logging.info(
-        "application_starting version=%s host=%s port=%s app_root=%s data_root=%s",
+        "application_starting version=%s host=%s port=%s lan_urls=%s app_root=%s data_root=%s",
         config["model_version"],
         host,
         port,
+        ",".join(lan_urls),
         APP_ROOT,
         DATA_ROOT,
     )
