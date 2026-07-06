@@ -6,7 +6,7 @@
 
 ## 客戶版啟動
 
-客戶電腦不需要安裝 Python。請交付 `customer_release/樣品盤檢測系統_<版本>.zip`，不要交付 GitHub 原始碼、`run_server.bat`，也不要只複製單一 exe。解壓後執行 `樣品盤檢測系統_<版本>.exe`，並保留 exe 旁邊的 `_internal` 資料夾。
+客戶電腦不需要安裝 Python。請交付 `customer_release/樣品盤檢測系統_<版本>.zip`，不要交付 GitHub 原始碼、`run_server.bat`，也不要只複製單一 exe。解壓後執行 `樣品盤檢測系統_<版本>.exe`，並保留 exe 旁邊的 `_internal` 資料夾。從 1.3 起，客戶 zip 只保留必要執行檔案，不附使用說明。
 
 啟動後終端機會顯示本機網址與區網網址，例如：
 
@@ -37,7 +37,7 @@ powershell -ExecutionPolicy Bypass -File release_scripts\build_exe.ps1
 powershell -ExecutionPolicy Bypass -File release_scripts\make_release_zip.ps1
 ```
 
-輸出檔會在 `customer_release/樣品盤檢測系統_<版本>.zip`。
+輸出檔會在 `customer_release/樣品盤檢測系統_<版本>.zip`。客戶 zip 內容只應包含最外層 exe 與 `_internal` 資料夾。
 
 ## 版本發布
 
@@ -65,7 +65,7 @@ powershell -ExecutionPolicy Bypass -File .\release_scripts\publish_stage.ps1 -Me
 - `release_packaging/`：PyInstaller 打包設定。
 - `release_scripts/`：開發與交付打包腳本。
 - `packaged_app/`：打包後的 exe 資料夾，不上傳 GitHub。
-- `customer_release/`：給客戶的 zip，不上傳 GitHub。
+- `customer_release/`：給客戶的 zip，使用 Git LFS 管理；只保留正式版本 zip。
 - `records/`、`logs/`：本機執行紀錄，不上傳 GitHub；若 exe 資料夾不可寫，會改存到使用者資料夾。
 
 ## API

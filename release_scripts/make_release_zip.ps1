@@ -11,6 +11,17 @@ $appName = "樣品盤檢測系統_$version"
 & ".\release_scripts\build_exe.ps1"
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
+$distDir = ".\packaged_app\$appName"
+if (Test-Path $distDir) {
+    Get-ChildItem -LiteralPath $distDir -File -Filter "使用說明_樣品盤檢測系統_*.*" | Remove-Item -Force
+    foreach ($generatedDir in @("logs", "records", ".matplotlib", ".ultralytics")) {
+        $generatedPath = Join-Path $distDir $generatedDir
+        if (Test-Path $generatedPath) {
+            Remove-Item -LiteralPath $generatedPath -Recurse -Force
+        }
+    }
+}
+
 if (-not (Test-Path ".\customer_release")) {
     New-Item -ItemType Directory -Path ".\customer_release" | Out-Null
 }

@@ -32,10 +32,5 @@ if (-not $depsOk) {
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 $distDir = ".\packaged_app\$appName"
-if (Test-Path $distDir) {
-    Copy-Item -LiteralPath ".\project_documents\使用說明_樣品盤檢測系統.md" -Destination "$distDir\使用說明_樣品盤檢測系統_$version.md" -Force
-    Copy-Item -LiteralPath ".\project_documents\使用說明_樣品盤檢測系統.txt" -Destination "$distDir\使用說明_樣品盤檢測系統_$version.txt" -Force
-}
-
 Write-Host ""
 Write-Host "打包完成：packaged_app\$appName\$appName.exe"
